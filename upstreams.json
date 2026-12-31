@@ -1,0 +1,73 @@
+{
+  "user_agent": "MyMediaLists/1.0 (+personal use)",
+  "timeout": 12,
+  "workers": 10,
+  "fetch_gap_days": 6,
+  "fail_limit": 3,
+  "validate_batch": 300,
+  "recheck_hours": {
+    "book": 360,
+    "subscribe": 360,
+    "tvbox": 360,
+    "iptv": 360,
+    "collect": 360,
+    "videosite": 360,
+    "music": 360
+  },
+  "upstreams": [
+    {
+      "name": "TVBox·单仓聚合",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json",
+      "type": "tvbox",
+      "enabled": true
+    },
+    {
+      "name": "TVBox·多仓订阅",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json",
+      "type": "tvbox",
+      "enabled": true
+    },
+    {
+      "name": "TVBox·xiaolong",
+      "url": "https://xiaolong69.github.io/tv/1.json",
+      "type": "tvbox",
+      "enabled": true
+    },
+    {
+      "name": "Legado·XIU2书源",
+      "url": "https://raw.githubusercontent.com/XIU2/Yuedu/master/shuyuan",
+      "type": "book",
+      "enabled": true
+    },
+    {
+      "name": "Legado·Gladtbam ALL",
+      "url": "https://raw.githubusercontent.com/Gladtbam/BookS/main/ALL.json",
+      "type": "book",
+      "enabled": true
+    },
+    {
+      "name": "Legado·订阅源",
+      "url": "https://legado.aoaostar.com/sources/c5791307.json",
+      "type": "subscribe",
+      "enabled": true
+    },
+    {
+      "name": "IPTV·iptv-org全球",
+      "url": "https://iptv-org.github.io/iptv/index.m3u",
+      "type": "iptv",
+      "enabled": true
+    },
+    {
+      "name": "IPTV·Guovin IPv4",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
+      "type": "iptv",
+      "enabled": true
+    },
+    {
+      "name": "采集·lziapi",
+      "url": "https://cj.lziapi.com/api.php/provide/vod/",
+      "type": "collect",
+      "enabled": true
+    }
+  ]
+}

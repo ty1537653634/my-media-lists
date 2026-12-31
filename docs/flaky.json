@@ -1,0 +1,26 @@
+[
+  {
+    "type": "book",
+    "name": "得奇小说网",
+    "url": "https://www.deqixs.com",
+    "detail": "搜索接口不可达"
+  },
+  {
+    "type": "book",
+    "name": "快书网",
+    "url": "https://www.kuaishu5.com",
+    "detail": "搜索接口不可达"
+  },
+  {
+    "type": "book",
+    "name": "思路客",
+    "url": "https://www.siluke.com",
+    "detail": "JS/复杂规则，站点不可达"
+  },
+  {
+    "type": "book",
+    "name": "顶点小说 ddxs",
+    "url": "https://www.ddxs.com",
+    "detail": "JS/复杂规则，站点不可达"
+  }
+]
