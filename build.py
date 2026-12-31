@@ -291,12 +291,13 @@ function cp(id,btn){{
 def main():
     updated = dt.datetime.now().astimezone().isoformat(timespec="seconds")
     video = collect_video_sites()
-    novel = collect_novel_sites()
+    # 用户已取消小说需求：不收录依赖 raw.githubusercontent.com 的 drpy2 小说源
+    novel = []
     build_music()
 
     cfg = {
         "spider": "",
-        "warningText": "自用订阅：影视 + 小说[书]，仅保留已验证站点",
+        "warningText": "自用订阅：影视源，搜索与播放均实测可用",
         "sites": video + novel,
     }
     DOCS.mkdir(parents=True, exist_ok=True)
