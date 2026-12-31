@@ -136,7 +136,17 @@ def collect_video_sites() -> list[dict]:
         api = item["api"]
         target = api if "ac=list" in api.lower() else (api + ("&" if "?" in api else "?") + "ac=list")
         code, text = get(target, timeout=TIMEOUT)
-        ok = code == 200 and looks_like_cms(text) and len(text) > 80
+        list_ok = code == 200 and looks_like_cms(text) and len(text) > 80
+        # TVBox/Koreplay 搜索使用 ac=detail&wd=；只保留能真正搜到带播放地址结果的站
+        search_ok = False
+        if list_ok:
+            base = target.split("?")[0]
+            if "/at/xml" in base.lower():
+                search_ok = True  # XML CMS 走 type=0，由客户端蜘蛛解析
+            else:
+                sc, st = get(base + "?ac=detail&wd=" + urllib.parse.quote("庆余年"), timeout=TIMEOUT)
+                search_ok = sc == 200 and "vod_play_url" in st
+        ok = list_ok and search_ok
         return item, ok
 
     items = list(candidates.values())
@@ -154,7 +164,8 @@ def collect_video_sites() -> list[dict]:
         out.append({
             "key": f"cms_{i:03d}",
             "name": s["name"] or f"影视{i:03d}",
-            "type": 0,
+            # TVBox/Koreplay: JSON CMS(api.php/provide/vod/) 必须 type=1，XML(/at/xml) 才是 type=0
+            "type": 0 if "/at/xml" in s["api"].lower() else 1,
             "api": s["api"],
             "searchable": 1,
             "quickSearch": 1,
@@ -199,11 +210,11 @@ def collect_novel_sites() -> list[dict]:
 
 
 def build_music() -> str:
-    code, js = get(LX_MUSIC_SOURCE, timeout=14)
-    if code != 200 or len(js) < 1000 or "lx_send" not in js or "inited" not in js:
-        raise RuntimeError(f"落雪音乐源不可用 HTTP {code}，未覆盖旧文件")
-    DOCS.mkdir(parents=True, exist_ok=True)
-    (DOCS / "lxmusic.js").write_text(js, encoding="utf-8")
+    # 使用仓库内自包含的直连音源（含 musicSearch + musicUrl），不从上游覆盖
+    local = DOCS / "lxmusic.js"
+    if not local.exists() or "musicSearch" not in local.read_text(encoding="utf-8"):
+        raise RuntimeError("本地 lxmusic.js 缺失或不支持 musicSearch，未覆盖")
+    js = local.read_text(encoding="utf-8")
     (DOCS / "valid_music.json").write_text(
         json.dumps(LX_MUSIC_BACKUPS, ensure_ascii=False, indent=2), encoding="utf-8"
     )

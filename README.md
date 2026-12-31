@@ -1,4 +1,4 @@
-# My Media Lists —— 自用影视 + 小说 + 音乐订阅
+# My Media Lists —— 自用影视 + 音乐订阅
 
 只做一件事：把公开可用的源地址整理、探活，发布成 **两个可直接导入的地址**，供手机上的 **Koreplay** 和 **落雪音乐（LX Music）** 使用。不托管、不分发任何内容，也不收集任何个人信息。
 
@@ -6,10 +6,10 @@
 
 | 用途 | 地址 | 导入位置 |
 |---|---|---|
-| 影视 + 小说 | `https://ty1537653634.github.io/my-media-lists/valid_tvbox.json` | Koreplay → 设置 → 配置地址 |
+| 影视 | `https://ty1537653634.github.io/my-media-lists/valid_tvbox.json` | Koreplay → 设置 → 配置地址 |
 | 音乐 | `https://ty1537653634.github.io/my-media-lists/lxmusic.js` | 落雪音乐 → 设置 → 自定义源管理 → 导入（网络链接） |
 
-小说源名字带 `[书]`（番茄小说[书]、顶点小说[书]、笔趣阁[书] 等），Koreplay 首次进入「小说」栏目时按提示装一下小说扩展即可自动归类；**不需要安装「阅读」App**。
+两个地址都发布在 GitHub Pages，不依赖 `raw.githubusercontent.com`（国内经常连不上）。音乐源自带搜索与播放，直连 `oiapi.net`，无需代理；影视源仅保留 `ac=list` 与 `ac=detail` 搜索都实测有结果的站点，JSON CMS 用 `type: 1`、XML CMS 用 `type: 0`。
 
 详细说明和一键复制按钮见 `https://ty1537653634.github.io/my-media-lists/`。
 
@@ -17,9 +17,9 @@
 
 | 文件 | 作用 |
 |---|---|
-| `build.py` | 主程序：拉取候选 → 探活 → 生成两个订阅地址与展示页 |
-| `docs/valid_tvbox.json` | Koreplay 配置（纯 CMS 影视站 + drpy2 小说源，约 40 条） |
-| `docs/lxmusic.js` | 落雪音乐单份自定义源脚本（自托管，避免上游失效） |
+| `build.py` | 主程序：拉取候选 → 探活（含搜索验证）→ 生成影视配置与展示页 |
+| `docs/valid_tvbox.json` | Koreplay 配置（纯 CMS 影视站，type 已按 JSON/XML 区分） |
+| `docs/lxmusic.js` | 落雪音乐单份自包含自定义源（自带 musicSearch + musicUrl） |
 | `docs/index.html` | 使用说明与一键复制 |
 | `docs/status.json` | 最近更新时间与站点计数 |
 | `.github/workflows/update.yml` | 每 2 天自动重建并发布 Pages |
@@ -38,4 +38,6 @@ cd docs; python -m http.server 8080
 
 ## 隐私与合规
 
-GitHub Pages 仓库是公开的：里面只有通用公开源地址，不含账号、搜索记录或观看记录；任何拿到地址的人都可以导入，因此不要把私人接口写进本仓库。只接入自己有权访问的服务，第三方上游的版权与可用性由其权利人决定，请勿商用或二次分发。
+- 公开仓库，任何人都能看到这两个地址；仅含公开源 URL 与自写脚本，不含账号、Cookie、Token、密钥或浏览记录。
+- 不缓存、不代理、不存储任何媒体内容或播放记录，全部请求由用户的 App 直接发往对应公开源。
+- 仅自用，请遵守当地法律法规。
