@@ -28,6 +28,10 @@ if ($status) {
 }
 
 git push -u origin main
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "推送失败（git 退出码 $LASTEXITCODE），请按上方 git 提示处理后重试。" -ForegroundColor Red
+    exit $LASTEXITCODE
+}
 
 Write-Host @'
 
