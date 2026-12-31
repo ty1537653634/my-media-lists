@@ -4,19 +4,6 @@ on:
   schedule:
     - cron: "0 10 */2 * *"   # 北京时间每 2 天 18:00
   workflow_dispatch:         # 允许在 Actions 页面手动运行
-    inputs:
-      force_fetch:
-        description: "强制拉取上游（忽略间隔）"
-        type: boolean
-        default: true
-      validate_all:
-        description: "全量复核（无视 15 天有效期）"
-        type: boolean
-        default: false
-      batch:
-        description: "本轮探活条数上限"
-        type: string
-        default: "300"
 
 permissions:
   contents: write
@@ -25,20 +12,13 @@ permissions:
 
 concurrency:
   group: media-lists
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Restore validation state
-        uses: actions/cache@v4
-        with:
-          path: data/store.json
-          key: store-${{ github.run_id }}
-          restore-keys: store-
 
       - uses: actions/setup-python@v5
         with:
@@ -47,19 +27,8 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Ingest user submissions (optional)
-        run: python keeper.py ingest
-
-      - name: Fetch / Validate / Export
-        env:
-          FORCE: ${{ inputs.force_fetch }}
-          VALIDATE_ALL: ${{ inputs.validate_all }}
-          BATCH: ${{ inputs.batch }}
-        run: |
-          ARGS="--batch ${BATCH:-300}"
-          if [ "${VALIDATE_ALL}" = "true" ]; then ARGS="$ARGS --all"; fi
-          if [ "${FORCE}" = "true" ]; then ARGS="$ARGS --force"; fi
-          python keeper.py all $ARGS
+      - name: Build lean subscriptions
+        run: python build.py
 
       - name: Commit generated docs
         run: |

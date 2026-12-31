@@ -1,46 +1,60 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>我的源清单</title><style>
-body{font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#222}
-h1{font-size:1.4rem} .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
-.tab{padding:.4rem .8rem;border:1px solid #ccd;border-radius:6px;background:#f7f9fc;cursor:pointer}
-.tab.on{background:#2f5496;color:#fff;border-color:#2f5496}
-table{border-collapse:collapse;width:100%} td,th{border:1px solid #ddd;padding:.5rem .7rem;text-align:left}
-code{word-break:break-all} button{cursor:pointer} small{opacity:.7} .hint{color:#666;font-size:.85rem}
-</style></head><body>
-<h1>我的源清单</h1>
-<p class="hint">更新时间：2026-12-31T10:43:12+08:00 · 绿色 valid 条目 21，黄色 flaky 条目 4，墓碑 0 · 仅供个人合法使用</p>
-<div class="tabs"><button data-t="book" class="tab"> Legado书源 <small>22</small></button>
-<button data-t="tvbox" class="tab">TVBox点播 <small>2</small></button>
-<button data-t="iptv" class="tab">IPTV直播 <small>11644</small></button>
-<button data-t="music" class="tab">音乐脚本 <small>0</small></button>
-<button data-t="collect" class="tab">苹果CMS采集 <small>1</small></button>
-<button data-t="videosite" class="tab">影视站点 <small>0</small></button>
-<button data-t="subscribe" class="tab">订阅源 <small>1</small></button>
-<button data-t="status" class="tab">状态 <small></small></button></div>
-<table><thead><tr><th>类型</th><th>路径（相对本页）</th><th>操作</th></tr></thead><tbody><tr><td> Legado书源</td><td><code data-url="valid.json">valid.json</code></td><td><button onclick="copy(this)" data-url="valid.json">复制链接</button> <a href="valid.json" download>下载</a></td></tr>
-<tr><td>TVBox点播</td><td><code data-url="valid_tvbox.json">valid_tvbox.json</code></td><td><button onclick="copy(this)" data-url="valid_tvbox.json">复制链接</button> <a href="valid_tvbox.json" download>下载</a></td></tr>
-<tr><td>IPTV直播</td><td><code data-url="valid_iptv.m3u">valid_iptv.m3u</code></td><td><button onclick="copy(this)" data-url="valid_iptv.m3u">复制链接</button> <a href="valid_iptv.m3u" download>下载</a></td></tr>
-<tr><td>音乐脚本</td><td><code data-url="valid_music.json">valid_music.json</code></td><td><button onclick="copy(this)" data-url="valid_music.json">复制链接</button> <a href="valid_music.json" download>下载</a></td></tr>
-<tr><td>苹果CMS采集</td><td><code data-url="valid_collect.json">valid_collect.json</code></td><td><button onclick="copy(this)" data-url="valid_collect.json">复制链接</button> <a href="valid_collect.json" download>下载</a></td></tr>
-<tr><td>影视站点</td><td><code data-url="valid_videosite.json">valid_videosite.json</code></td><td><button onclick="copy(this)" data-url="valid_videosite.json">复制链接</button> <a href="valid_videosite.json" download>下载</a></td></tr>
-<tr><td>订阅源</td><td><code data-url="valid_subscribe.json">valid_subscribe.json</code></td><td><button onclick="copy(this)" data-url="valid_subscribe.json">复制链接</button> <a href="valid_subscribe.json" download>下载</a></td></tr>
-<tr><td>状态</td><td><code data-url="status.json">status.json</code></td><td><button onclick="copy(this)" data-url="status.json">复制链接</button> <a href="status.json" download>下载</a></td></tr></tbody></table>
-<p class="hint">订阅地址 = 本页地址去掉 index.html 后拼接上表路径；例如 <code>.../valid_tvbox.json</code>。<br>
-Legado 书源 <code>valid.json</code> 供「阅读」App 使用；Koreplay / TVBox 填 <code>valid_tvbox.json</code>。</p>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影视 · 小说 · 音乐 自用订阅</title>
+<style>
+:root{--bg:#0f1420;--card:#192130;--line:#2b3648;--txt:#e8eef7;--sub:#9aa9bf;--acc:#5ea3ff;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.7 system-ui,-apple-system,"Microsoft YaHei",sans-serif;padding:28px 16px 60px}
+main{max-width:760px;margin:auto}
+h1{font-size:24px;margin:0 0 6px}
+.sub{color:var(--sub);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.card h2{font-size:18px;margin:0 0 4px}
+.tag{display:inline-block;font-size:12px;color:var(--ok);border:1px solid var(--ok);border-radius:99px;padding:0 9px;margin-left:8px;vertical-align:2px}
+.url{display:flex;gap:8px;align-items:center;background:#0d121c;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:12px 0}
+.url code{flex:1;word-break:break-all;font-size:13px;color:#bcd6ff;font-family:ui-monospace,Consolas,monospace}
+button{background:var(--acc);color:#081322;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
+button:active{transform:scale(.97)}
+ol{margin:8px 0 0;padding-left:22px;color:var(--sub)}
+ol b{color:var(--txt)}
+.note{color:var(--sub);font-size:13px;border-left:3px solid var(--acc);padding-left:12px;margin:22px 0}
+footer{color:#6f7f96;font-size:12px;text-align:center;margin-top:32px}
+</style>
+</head>
+<body><main>
+<h1>影视 · 小说 · 音乐 自用订阅</h1>
+<p class="sub">两个地址搞定：Koreplay 装一条配置，落雪音乐装一条自定义源。每 2 天自动更新并剔除失效站点。</p>
+
+<div class="card">
+<h2>① Koreplay / TVBox 配置<span class="tag">影视 + 小说</span></h2>
+<div class="url"><code id="u1">https://ty1537653634.github.io/my-media-lists/valid_tvbox.json</code><button onclick="cp('u1',this)">复制</button></div>
+<ol>
+<li>打开 <b>Koreplay</b> → 设置 → <b>配置地址</b>（或首页「换源/接口」）→ 粘贴上面的地址 → 确定，等它加载完成。</li>
+<li>看影视：直接在首页/影视栏目搜索即可（当前 <b>29</b> 条有效采集站）。</li>
+<li>看小说：进 <b>「小说」</b> 栏目；首次使用若提示安装小说扩展，按提示装一下。带 <b>[书]</b> 的源（当前 <b>10</b> 条，如番茄小说[书]、顶点小说[书]）会自动归到小说里，搜索书名即可阅读。</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>② 落雪音乐 自定义源<span class="tag">Free listen</span></h2>
+<div class="url"><code id="u2">https://ty1537653634.github.io/my-media-lists/lxmusic.js</code><button onclick="cp('u2',this)">复制</button></div>
+<ol>
+<li>打开 <b>落雪音乐（LX Music）</b> → 设置 → <b>自定义源管理</b> → <b>导入</b> → 选择「网络链接」→ 粘贴上面的地址 → 确定并启用。</li>
+<li>回到搜索页即可听歌；该脚本直连公开接口，不需要额外搭建服务器。</li>
+</ol>
+</div>
+
+<p class="note">关于隐私：这是个人公开仓库，里面只放通用的公开源地址，不含任何账号、搜索记录或观看记录；但 GitHub Pages 本身是公开的，看懂地址的人都能导入，请勿把私人接口写进来。</p>
+<footer>最近更新：2026-12-31T11:39:08+08:00 · 自动校验，仅保留可用源</footer>
+</main>
 <script>
-const base = location.href.replace(/index\.html.*$/, '');
-document.querySelectorAll('[data-url]').forEach(e => {
-  if (e.tagName === 'CODE') e.textContent = base + e.dataset.url;
-});
-function copy(btn){
-  navigator.clipboard.writeText(base + btn.dataset.url).then(() => {
-    const old = btn.textContent; btn.textContent = '已复制';
-    setTimeout(() => btn.textContent = old, 1200);
-  });
+function cp(id,btn){
+  const t=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(t).then(()=>{btn.textContent='已复制';setTimeout(()=>btn.textContent='复制',1500)})
+   .catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(id));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='请手动复制'});
 }
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
-  t.classList.add('on');
-});
-</script></body></html>
+</script>
+</body></html>

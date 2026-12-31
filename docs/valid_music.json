@@ -1,1 +1,4 @@
-[]
+[
+  "https://raw.githubusercontent.com/qylink/lx_music_custom_docker/main/official-sources/lx-music-source.js",
+  "https://raw.githubusercontent.com/wzh15802/lxmusic/main/lx-music-source-free.js"
+]
